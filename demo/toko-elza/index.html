@@ -7,6 +7,7 @@
 <title>Demo Aplikasi Kelola Toko – Toko Elza | DigiStack</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Contoh tampilan aplikasi pengelola toko Shopee oleh DigiStack.">
+<style id="pageStyle">@page{size:100mm 150mm;margin:0}</style>
 <style>
 :root{
   --or:#EE4D2D; --or-700:#C93C1F; --or-50:#FFF5F1; --or-100:#FFE6DC; --or-200:#FFCDBB;
@@ -187,46 +188,112 @@ input{font:inherit;color:inherit}
 .top-row .q{font-size:12.5px;color:var(--mute)}
 .top-row .v{font-weight:600;font-size:14px;white-space:nowrap}
 
-/* ---------- Siapkan Barang (fitur tambahan) ---------- */
-.addon{display:inline-block;font-size:11px;font-weight:700;background:var(--blue-50);color:var(--blue);padding:3px 9px;border-radius:999px;vertical-align:middle;white-space:nowrap}
-.pick-cta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;margin-bottom:10px;border:1.5px dashed var(--or-200);background:var(--or-50)}
-.pick-cta .ic{width:42px;height:42px;border-radius:12px;background:var(--or);color:#fff;display:grid;place-items:center;flex:none}
-.pick-cta .ic svg{width:22px;height:22px}
-.pick-cta .t{font-weight:700;font-size:14.5px}
-.pick-cta .go{margin-left:auto;color:var(--or-700);font-weight:700;font-size:18px}
-.pick-sum{margin:0 16px 12px;padding:16px}
-.pick-sum .nums{display:flex;gap:18px;flex-wrap:wrap}
-.pick-sum .nums div{font-size:12.5px;color:var(--mute)}
-.pick-sum .nums b{display:block;font-size:20px;color:var(--ink)}
-.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}
-.progress i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .25s}
-.pick-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 16px 12px}
-.pick-tools .seg{margin:0;flex:1;max-width:320px}
-.pick-list{display:grid;grid-template-columns:1fr;gap:10px}
-.pick{padding:14px}
-.pick .row{display:flex;align-items:center;gap:12px}
-.check{width:30px;height:30px;border-radius:9px;border:2px solid var(--or-200);display:grid;place-items:center;flex:none;color:transparent;background:#fff}
-.check svg{width:16px;height:16px}
-.pick.done{opacity:.6}
-.pick.done .check{background:var(--ok);border-color:var(--ok);color:#fff}
-.pick.done .nm{text-decoration:line-through}
-.pick .info{flex:1;min-width:0}
-.pick .nm{font-weight:600;font-size:14.5px}
-.pick .sub{font-size:12.5px;color:var(--mute);margin-top:1px}
-.qty{text-align:right;flex:none}
-.qty b{display:block;font-size:24px;line-height:1;color:var(--or-700)}
-.qty span{font-size:11.5px;color:var(--mute)}
-.short{margin-top:10px;font-size:12.5px;font-weight:600;background:var(--danger-50);color:var(--danger);padding:6px 10px;border-radius:9px}
-.from-btn{margin-top:10px;font-size:13px;color:var(--or-700);font-weight:600}
-.from{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
-.from button{display:flex;justify-content:space-between;width:100%;padding:7px 0;font-size:13px;color:var(--ink-2);text-align:left}
-.from button span:last-child{font-weight:700}
 
-/* ---------- Toast ---------- */
+/* ---------- Produk dengan variasi ---------- */
+.prod-head{display:flex;gap:12px;align-items:center;width:100%;text-align:left}
+.prod-head .chev{margin-left:auto;color:var(--mute);font-size:20px;line-height:1;transition:transform .15s;flex:none}
+.prod-head .chev.open{transform:rotate(180deg)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--ink-2)}
+.tag.low{background:var(--warn-50)} .tag.out{background:var(--danger-50)}
+.vars{margin-top:12px;border-top:1px solid var(--line)}
+.vg{font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;padding:12px 0 2px}
+.var-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.var-row:last-child{border-bottom:0}
+.var-row .vn{font-weight:600;font-size:14px}
+.var-row .vs{font-size:11.5px;color:var(--mute)}
+.var-row .vs b{font-weight:600}
+.stepper.sm button{width:34px;height:34px;font-size:18px}
+.stepper.sm input{width:48px;height:34px;font-size:15px}
+
+/* ---------- Cetak Resi Urut ---------- */
+.print-cta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;margin-bottom:10px;border:1.5px solid var(--or-200);background:var(--or-50)}
+.print-cta .ic{width:42px;height:42px;border-radius:12px;background:var(--or);color:#fff;display:grid;place-items:center;flex:none}
+.print-cta .ic svg{width:22px;height:22px}
+.print-cta .t{font-weight:700;font-size:14.5px}
+.print-cta .go{margin-left:auto;color:var(--or-700);font-weight:700;font-size:18px}
+.box{margin:0 16px 12px;padding:16px}
+.box h4{font-size:15px;margin-bottom:2px}
+.box .cap{font-size:12.5px;color:var(--mute)}
+.opt{margin-top:14px}
+.opt .ol{font-size:12.5px;color:var(--ink-2);font-weight:600;margin-bottom:6px}
+.opt .seg{margin:0;box-shadow:none;background:var(--bg)}
+.opt .seg button{font-size:13px;padding:8px 6px;line-height:1.25}
+.opt .seg button small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.nums{display:flex;gap:18px;flex-wrap:wrap}
+.nums div{font-size:12.5px;color:var(--mute)}
+.nums b{display:block;font-size:20px;color:var(--ink)}
+.btn.big{height:50px;width:100%;font-size:15px;margin-top:14px}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.big svg{width:20px;height:20px}
+.ok-note{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--ok);background:var(--ok-50);padding:7px 10px;border-radius:9px}
+.grp{margin:0 16px 12px;padding:4px 14px 6px}
+.grp-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0 8px;border-bottom:1px solid var(--line)}
+.grp-h .gn{font-weight:700;font-size:14px}
+.grp-h .gc{font-size:12px;color:var(--mute);white-space:nowrap}
+.grp.mixed .grp-h .gn{color:var(--blue)}
+.lrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);width:100%;text-align:left}
+.lrow:last-child{border-bottom:0}
+.lno{min-width:34px;height:26px;border-radius:8px;background:var(--or-50);color:var(--or-700);font-weight:700;font-size:12.5px;display:grid;place-items:center;flex:none;padding:0 4px}
+.lrow .li{flex:1;min-width:0}
+.lrow .lv{font-weight:600;font-size:14px}
+.lrow .lm{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .lq{font-weight:700;color:var(--ink-2);white-space:nowrap;font-size:14px}
+.pill.printed{background:var(--ok-50);color:var(--ok)}
+.prev-wrap{margin:0 16px 12px}
+.prev-wrap h4{font-size:15px}
+.lbl-prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:10px}
+.lbl-prev .label{aspect-ratio:2/3;font-size:9.5px;border-radius:6px;box-shadow:var(--shadow)}
+
+/* Label (pratinjau & cetak) */
+.label{background:#fff;color:#111;border:1px solid #222;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;overflow:hidden;line-height:1.3}
+.label .lh{display:flex;justify-content:space-between;align-items:center;padding:.6em .8em;border-bottom:1px solid #222}
+.label .kur{font-weight:800;font-size:1.45em}
+.label .urut{font-weight:800;font-size:1.25em;border:2px solid #111;border-radius:.3em;padding:.05em .4em}
+.label .bc{padding:.55em .8em .45em;border-bottom:1px solid #222;text-align:center}
+.label .bc svg{width:100%;height:4em;display:block;fill:#111}
+.label .bc .rn{font-weight:700;letter-spacing:.1em;margin-top:.3em;font-size:1.1em}
+.label .pt{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #222}
+.label .pt>div{padding:.5em .8em;font-size:.95em}
+.label .pt>div+div{border-left:1px solid #222}
+.label .pt small{display:block;font-size:.8em;line-height:1.4;font-weight:700;color:#555;text-transform:uppercase}
+.label .isi{padding:.55em .8em;flex:1;border-bottom:1px solid #222}
+.label .isi small{display:block;font-size:.8em;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:.2em}
+.label .it{display:flex;justify-content:space-between;gap:.6em;padding:.15em 0}
+.label .it .n{font-size:.95em}
+.label .it .v{display:block;font-size:1.6em;font-weight:800;line-height:1.15}
+.label .it .q{font-size:1.6em;font-weight:800;white-space:nowrap}
+.label .lf{padding:.4em .8em;font-size:.78em;display:flex;justify-content:space-between;gap:.6em;color:#333}
+
+/* Modal proses */
+.modal-bg{position:fixed;inset:0;background:rgba(31,35,40,.45);z-index:250;display:grid;place-items:center;padding:20px}
+.modal{background:#fff;border-radius:20px;padding:22px;max-width:390px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal h3{font-size:18px}
+.modal .cap{font-size:13px;color:var(--mute);margin-top:4px}
+.steps{list-style:none;margin:16px 0 4px}
+.steps li{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:14px;color:var(--mute)}
+.steps li i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.steps li.run{color:var(--ink);font-weight:600}
+.steps li.run i{border-color:var(--or-200);border-top-color:var(--or);animation:spin .7s linear infinite}
+.steps li.done{color:var(--ink-2)}
+.steps li.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.done i svg{width:12px;height:12px}
+.modal .acts{display:flex;gap:8px;margin-top:16px}
+
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none !important}
+  #printArea{display:block}
+  .pa-thermal .label{width:100mm;height:150mm;font-size:11pt;border:0;break-after:page}
+  .pa-a4 .sheet{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:139mm;gap:3mm;break-after:page}
+  .pa-a4 .label{font-size:10pt;height:139mm}
+}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:.25s;z-index:300;max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast .ck{width:22px;height:22px;border-radius:50%;background:#22C55E;display:grid;place-items:center;flex:none}
 .toast .ck svg{width:14px;height:14px}
+
+/* ---------- Tablet / layar lebar ---------- */
 
 /* ---------- Tablet / layar lebar ---------- */
 @media (min-width:900px){
@@ -246,20 +313,24 @@ input{font:inherit;color:inherit}
   .orders-split{display:grid;grid-template-columns:minmax(340px,1fr) 1.15fr;gap:20px;padding:0 16px;align-items:start}
   .orders-split .pad{padding:0}
   .orders-split .detail-pane{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
-  .prod-grid{grid-template-columns:1fr 1fr}
-  .pick-list{grid-template-columns:1fr 1fr}
+  .prod-grid{display:block;columns:2;column-gap:12px}
+  .prod-grid>.card{break-inside:avoid;margin-bottom:12px}
+  .cetak-grid{display:grid;grid-template-columns:minmax(380px,1fr) 1fr;gap:4px;align-items:start}
+  .cetak-grid .side{position:sticky;top:20px}
   .rekap-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:start}
   .stat-grid{grid-template-columns:repeat(4,1fr)}
   .stat.wide{grid-column:span 2}
 }
 @media (min-width:600px) and (max-width:899px){
-  .prod-grid{grid-template-columns:1fr 1fr}
+  .prod-grid{display:block;columns:2;column-gap:12px}
+  .prod-grid>.card{break-inside:avoid;margin-bottom:12px}
 }
 </style>
 </head>
 <body>
 <div class="demo-tag">Contoh tampilan – data simulasi</div>
 <div id="app" style="height:100%"></div>
+<div id="printArea"></div>
 <div class="toast" id="toast"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span id="toastMsg"></span></div>
 
 <script>
@@ -269,65 +340,147 @@ input{font:inherit;color:inherit}
 const NOW = new Date();
 const ago = (days, h = 0, m = 0) => { const d = new Date(NOW); d.setDate(d.getDate() - days); d.setHours(h, m, 0, 0); return d; };
 const PIN_BENAR = '1234';
+const seed = i => { const x = Math.sin(i * 9301 + 49297) * 233280; return x - Math.floor(x); };
 
-const products = [
-  { sku:'KP-HTM-L',  emoji:'👕', name:'Kaos Polos Cotton Combed 30s – Hitam', variant:'Ukuran L',     price:45000,  stock:86, sold:142 },
-  { sku:'KF-MRH-XL', emoji:'👔', name:'Kemeja Flanel Pria Lengan Panjang',    variant:'Merah, XL',    price:89000,  stock:4,  sold:37 },
-  { sku:'HJ-PSM-01', emoji:'🧕', name:'Hijab Pashmina Ceruty Babydoll',       variant:'Dusty Pink',   price:35000,  stock:120,sold:188 },
-  { sku:'CC-SLM-32', emoji:'👖', name:'Celana Chino Slim Fit Pria',           variant:'Khaki, 32',    price:129000, stock:18, sold:29 },
-  { sku:'TB-KNV-01', emoji:'👜', name:'Tas Totebag Kanvas Resleting',         variant:'Cream',        price:55000,  stock:0,  sold:51 },
-  { sku:'SJ-KRT-42', emoji:'🩴', name:'Sandal Jepit Karet Premium',           variant:'Hitam, 42',    price:25000,  stock:64, sold:73 },
-  { sku:'TM-600-BK', emoji:'🥤', name:'Tumbler Botol Minum Stainless 600ml',  variant:'Hitam Doff',   price:49000,  stock:3,  sold:46 },
-  { sku:'MK-3P-05',  emoji:'😷', name:'Masker Kain 3 Ply isi 5',              variant:'Mix Warna',    price:20000,  stock:210,sold:95 },
-  { sku:'DP-KLT-01', emoji:'👛', name:'Dompet Kulit Pria Lipat',              variant:'Cokelat Tua',  price:75000,  stock:22, sold:24 },
-  { sku:'KK-ANK-3P', emoji:'🧦', name:'Kaos Kaki Ankle isi 3 Pasang',         variant:'Putih',        price:30000,  stock:47, sold:68 },
+/* Produk mengikuti etalase Shopee: 1 produk, banyak variasi (warna × ukuran) */
+const CATALOG = [
+  { id:'KP', emoji:'👕', name:'Kaos Polos Cotton Combed 30s', short:'Kaos Polos 30s', price:45000, xl:3000,
+    warna:[['Hitam','HTM'],['Putih','PTH'],['Coklat','CKL'],['Navy','NVY']], ukuran:['S','M','L','XL'] },
+  { id:'KO', emoji:'👚', name:'Kaos Oversize Cotton 24s', short:'Kaos Oversize', price:65000, xl:0,
+    warna:[['Hitam','HTM'],['Putih','PTH'],['Sage','SGE']], ukuran:['M','L','XL'] },
+  { id:'KF', emoji:'👔', name:'Kemeja Flanel Lengan Panjang', short:'Kemeja Flanel', price:89000, xl:0,
+    warna:[['Merah','MRH'],['Hijau','HJU'],['Biru','BRU']], ukuran:['M','L','XL'] },
+  { id:'HJ', emoji:'🧕', name:'Hijab Pashmina Ceruty', short:'Pashmina Ceruty', price:35000, xl:0,
+    warna:[['Dusty Pink','DPK'],['Hitam','HTM'],['Mocca','MCA'],['Navy','NVY'],['Sage','SGE']], ukuran:[] },
+  { id:'CC', emoji:'👖', name:'Celana Chino Slim Fit', short:'Chino Slim Fit', price:129000, xl:0,
+    warna:[['Khaki','KHK'],['Hitam','HTM'],['Navy','NVY']], ukuran:['30','32','34'] },
+  { id:'KK', emoji:'🧦', name:'Kaos Kaki Ankle isi 3', short:'Kaos Kaki Ankle', price:30000, xl:0,
+    warna:[['Putih','PTH'],['Hitam','HTM']], ukuran:[] },
 ];
-const P = Object.fromEntries(products.map(p => [p.sku, p]));
+const PROD = {}, M = {};
+let k = 0;
+CATALOG.forEach(p => {
+  PROD[p.id] = p; p.models = [];
+  p.warna.forEach(([w, code], wi) => {
+    (p.ukuran.length ? p.ukuran : ['']).forEach((u, ui) => {
+      k++;
+      const m = { sku: p.id + '-' + code + (u ? '-' + u : ''), pid:p.id, w, u, wi, ui,
+        price: p.price + (u === 'XL' ? p.xl : 0),
+        stock: 6 + Math.floor(seed(k) * 70), sold: 4 + Math.floor(seed(k + 50) * 40) };
+      p.models.push(m); M[m.sku] = m;
+    });
+  });
+});
+// Urutan jenis barang = urut abjad nama produk
+[...CATALOG].sort((a,b) => a.name.localeCompare(b.name)).forEach((p, i) => p.rank = i);
+// beberapa variasi stok menipis / habis
+Object.assign(M['KF-MRH-XL'], { stock:4 }); Object.assign(M['KO-SGE-L'], { stock:2 });
+Object.assign(M['HJ-MCA'], { stock:3 });    Object.assign(M['KP-CKL-S'], { stock:0 });
+Object.assign(M['CC-NVY-34'], { stock:0 });
+const vlabel = m => [m.w, m.u].filter(Boolean).join(', ');
+const allModels = () => CATALOG.flatMap(p => p.models);
 
-const orders = [
-  { no:'261206K8QW3PLN', buyer:'dewi.ayu88',     name:'Dewi Ayu Lestari',  phone:'0812-****-4471', city:'Surabaya',        addr:'Jl. Raya Darmo Permai III No. 21, Kel. Pradahkalikendal, Kec. Dukuh Pakis, Kota Surabaya, Jawa Timur 60226', items:[['HJ-PSM-01',3],['MK-3P-05',1]], ongkir:9000,  kurir:'SPX Standard',   status:'perlu',   t:ago(0,9,12) },
-  { no:'261206M2RX7TBA', buyer:'andri_pratama',  name:'Andri Pratama',     phone:'0857-****-1190', city:'Jakarta Selatan', addr:'Jl. Tebet Barat Dalam VI No. 8, Kel. Tebet Barat, Kec. Tebet, Jakarta Selatan, DKI Jakarta 12810',                 items:[['CC-SLM-32',1]],                ongkir:18000, kurir:'J&T Express',    status:'perlu',   t:ago(0,10,47) },
-  { no:'261206P4HN2ZQC', buyer:'sitirahma.id',   name:'Siti Rahmawati',    phone:'0813-****-8820', city:'Bandung',         addr:'Komp. Margahayu Raya Blok D2 No. 14, Kel. Sekejati, Kec. Buahbatu, Kota Bandung, Jawa Barat 40286',            items:[['KP-HTM-L',2],['KK-ANK-3P',1]], ongkir:15000, kurir:'SiCepat REG',    status:'perlu',   t:ago(0,11,5) },
-  { no:'261206T9LD5WVE', buyer:'budisantoso77',  name:'Budi Santoso',      phone:'0878-****-3305', city:'Sidoarjo',        addr:'Perum Pondok Jati Blok AL-17, Kel. Pagerwojo, Kec. Buduran, Kab. Sidoarjo, Jawa Timur 61252',                 items:[['DP-KLT-01',1]],                ongkir:7000,  kurir:'SPX Standard',   status:'perlu',   t:ago(0,13,30) },
-  { no:'261206W1BF8KMR', buyer:'nadia.putri',    name:'Nadia Putri',       phone:'0821-****-6612', city:'Yogyakarta',      addr:'Jl. Kaliurang Km 5,6 Gg. Pandega Marta No. 3, Kec. Depok, Kab. Sleman, DI Yogyakarta 55281',               items:[['HJ-PSM-01',2]],                ongkir:12000, kurir:'JNE Reguler',    status:'perlu',   t:ago(0,14,18) },
-  { no:'261206Z3KC8RYH', buyer:'rina.hijabstore', name:'Rina Oktaviani',    phone:'0812-****-7302', city:'Gresik',          addr:'Perum GKB, Jl. Jawa Blok F-12, Kel. Randuagung, Kec. Kebomas, Kab. Gresik, Jawa Timur 61121',              items:[['HJ-PSM-01',4],['TM-600-BK',2]], ongkir:8000,  kurir:'J&T Express',    status:'perlu',   t:ago(0,8,5) },
-  { no:'261206V5NE1GAQ', buyer:'yoga.saputra',   name:'Yoga Saputra',      phone:'0858-****-4419', city:'Tangerang',       addr:'Jl. Taman Cibodas Blok G3 No. 27, Kel. Cibodasari, Kec. Cibodas, Kota Tangerang, Banten 15138',         items:[['KP-HTM-L',3],['KK-ANK-3P',2]], ongkir:17000, kurir:'SPX Standard',   status:'perlu',   t:ago(0,8,40) },
-  { no:'261206Q7JA4SDF', buyer:'ummu.hanif',     name:'Siti Khodijah',     phone:'0821-****-0957', city:'Bogor',           addr:'Jl. Pajajaran Indah V No. 4, Kel. Baranangsiang, Kec. Bogor Timur, Kota Bogor, Jawa Barat 16143',         items:[['HJ-PSM-01',2],['MK-3P-05',3]], ongkir:15000, kurir:'SiCepat REG',    status:'perlu',   t:ago(0,12,15) },
-  { no:'261206E2WT9BXU', buyer:'dimas.ar',       name:'Dimas Arya',        phone:'0853-****-6681', city:'Pekanbaru',       addr:'Jl. Arifin Ahmad Gg. Bahagia No. 9, Kel. Sidomulyo Timur, Kec. Marpoyan Damai, Kota Pekanbaru, Riau 28125', items:[['TM-600-BK',2],['SJ-KRT-42',1]], ongkir:29000, kurir:'JNE Reguler', status:'perlu',   t:ago(0,15,10) },
-  { no:'261205G6YU3NXP', buyer:'rizal.fahmi',    name:'Rizal Fahmi',       phone:'0811-****-2048', city:'Malang',          addr:'Jl. Soekarno Hatta Indah B-4, Kel. Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141',              items:[['KF-MRH-XL',1],['KK-ANK-3P',2]],ongkir:9000,  kurir:'SPX Standard',   status:'dikirim', resi:'SPXID04718826531', t:ago(1,16,40) },
-  { no:'261205C3EV9QJS', buyer:'mega_wulan',     name:'Mega Wulandari',    phone:'0852-****-7734', city:'Semarang',        addr:'Jl. Pandanaran II No. 45, Kel. Mugassari, Kec. Semarang Selatan, Kota Semarang, Jawa Tengah 50249',       items:[['TM-600-BK',2]],                ongkir:14000, kurir:'J&T Express',    status:'dikirim', resi:'JX3398102745',     t:ago(1,19,2) },
-  { no:'261204A8KP1RDT', buyer:'hendra.wijaya',  name:'Hendra Wijaya',     phone:'0815-****-5521', city:'Medan',           addr:'Jl. Setia Budi Komp. Tasbi Blok VV No. 2, Kel. Tanjung Sari, Kec. Medan Selayang, Kota Medan, Sumatera Utara 20132', items:[['CC-SLM-32',2]], ongkir:32000, kurir:'JNE Reguler', status:'dikirim', resi:'CGK1N02284917703', t:ago(2,8,55) },
-  { no:'261204F5ZW6HGM', buyer:'lina.marlina',   name:'Lina Marlina',      phone:'0819-****-9083', city:'Bekasi',          addr:'Perum Harapan Indah, Jl. Boulevard Hijau Raya Blok MN No. 9, Kec. Medan Satria, Kota Bekasi, Jawa Barat 17132', items:[['TB-KNV-01',1],['MK-3P-05',2]], ongkir:16000, kurir:'AnterAja', status:'dikirim', resi:'10002847719312', t:ago(2,12,20) },
-  { no:'261203N7QS4VLB', buyer:'agus_setiawan',  name:'Agus Setiawan',     phone:'0838-****-1167', city:'Makassar',        addr:'Jl. Boulevard Panakkukang Mas Blok F No. 11, Kel. Masale, Kec. Panakkukang, Kota Makassar, Sulawesi Selatan 90231', items:[['SJ-KRT-42',3]], ongkir:28000, kurir:'SiCepat REG', status:'selesai', resi:'004589217734', t:ago(3,10,11) },
-  { no:'261202R2DX8CJU', buyer:'putu.ardana',    name:'I Putu Ardana',     phone:'0817-****-4426', city:'Denpasar',        addr:'Jl. Tukad Badung XVIII No. 7, Renon, Kec. Denpasar Selatan, Kota Denpasar, Bali 80226',                   items:[['KP-HTM-L',3]],                 ongkir:21000, kurir:'SPX Standard',   status:'selesai', resi:'SPXID04612290158', t:ago(4,15,33) },
-  { no:'261202H9MB3TWK', buyer:'yuni.kartika',   name:'Yuni Kartika',      phone:'0822-****-3359', city:'Depok',           addr:'Jl. Margonda Raya Gg. H. Salim No. 15, Kel. Kemiri Muka, Kec. Beji, Kota Depok, Jawa Barat 16423',        items:[['HJ-PSM-01',4],['MK-3P-05',1]], ongkir:15000, kurir:'J&T Express',    status:'selesai', resi:'JX3371029984',     t:ago(4,20,4) },
-  { no:'261201B6LQ7ZFA', buyer:'fajar.nugraha',  name:'Fajar Nugraha',     phone:'0856-****-8812', city:'Palembang',       addr:'Jl. Demang Lebar Daun Lr. Sepakat No. 22, Kel. Lorok Pakjo, Kec. Ilir Barat I, Kota Palembang, Sumatera Selatan 30137', items:[['DP-KLT-01',1],['KK-ANK-3P',1]], ongkir:24000, kurir:'JNE Reguler', status:'selesai', resi:'PLM1N01938822410', t:ago(5,9,48) },
-  { no:'261130X4GT5PEN', buyer:'ratna.sari',     name:'Ratna Sari',        phone:'0813-****-2290', city:'Balikpapan',      addr:'Komp. Balikpapan Baru Blok AB-5 No. 3, Kel. Damai Baru, Kec. Balikpapan Selatan, Kota Balikpapan, Kalimantan Timur 76114', items:[['TM-600-BK',1],['SJ-KRT-42',2]], ongkir:38000, kurir:'SiCepat REG', status:'selesai', resi:'004571190028', t:ago(6,13,15) },
+const BUYERS = [
+  ['dewi.ayu88','Dewi Ayu Lestari','Surabaya','Jl. Raya Darmo Permai III No. 21, Kec. Dukuh Pakis, Kota Surabaya, Jawa Timur 60226'],
+  ['andri_pratama','Andri Pratama','Jakarta Selatan','Jl. Tebet Barat Dalam VI No. 8, Kec. Tebet, Jakarta Selatan, DKI Jakarta 12810'],
+  ['sitirahma.id','Siti Rahmawati','Bandung','Komp. Margahayu Raya Blok D2 No. 14, Kec. Buahbatu, Kota Bandung, Jawa Barat 40286'],
+  ['budisantoso77','Budi Santoso','Sidoarjo','Perum Pondok Jati Blok AL-17, Kec. Buduran, Kab. Sidoarjo, Jawa Timur 61252'],
+  ['nadia.putri','Nadia Putri','Sleman','Jl. Kaliurang Km 5,6 Gg. Pandega Marta No. 3, Kec. Depok, Kab. Sleman, DIY 55281'],
+  ['rina.oktav','Rina Oktaviani','Gresik','Perum GKB, Jl. Jawa Blok F-12, Kec. Kebomas, Kab. Gresik, Jawa Timur 61121'],
+  ['yoga.saputra','Yoga Saputra','Tangerang','Jl. Taman Cibodas Blok G3 No. 27, Kec. Cibodas, Kota Tangerang, Banten 15138'],
+  ['ummu.hanif','Siti Khodijah','Bogor','Jl. Pajajaran Indah V No. 4, Kec. Bogor Timur, Kota Bogor, Jawa Barat 16143'],
+  ['dimas.ar','Dimas Arya','Pekanbaru','Jl. Arifin Ahmad Gg. Bahagia No. 9, Kec. Marpoyan Damai, Kota Pekanbaru, Riau 28125'],
+  ['tari.kusuma','Lestari Kusuma','Solo','Jl. Slamet Riyadi No. 212, Kec. Laweyan, Kota Surakarta, Jawa Tengah 57141'],
+  ['bayu_firmansyah','Bayu Firmansyah','Mojokerto','Jl. Empunala No. 77, Kec. Magersari, Kota Mojokerto, Jawa Timur 61318'],
+  ['anisa.fitri','Anisa Fitriani','Cirebon','Jl. Tuparev No. 45, Kec. Kedawung, Kab. Cirebon, Jawa Barat 45153'],
+  ['rafi.akbar','Rafi Akbar','Banjarmasin','Jl. A. Yani Km 4,5 Komp. Bumi Mas No. 6, Kec. Banjarmasin Timur, Kalimantan Selatan 70249'],
+  ['wulan.dari','Wulandari','Kediri','Jl. Hayam Wuruk No. 31, Kec. Kota, Kota Kediri, Jawa Timur 64121'],
+  ['kevin.halim','Kevin Halim','Jakarta Barat','Jl. Tanjung Duren Raya No. 18, Kec. Grogol Petamburan, Jakarta Barat 11470'],
+  ['nurul.hdy','Nurul Hidayah','Pasuruan','Jl. Pahlawan No. 9, Kec. Bugul Kidul, Kota Pasuruan, Jawa Timur 67121'],
+  ['arif.rahman','Arif Rahman','Bekasi','Perum Harapan Indah Blok MN No. 9, Kec. Medan Satria, Kota Bekasi, Jawa Barat 17132'],
+  ['salsa.bila','Salsabila Putri','Malang','Jl. Soekarno Hatta Indah B-4, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141'],
+  ['eko.prasetyo','Eko Prasetyo','Semarang','Jl. Pandanaran II No. 45, Kec. Semarang Selatan, Kota Semarang, Jawa Tengah 50249'],
+  ['fina.aulia','Fina Aulia','Lamongan','Jl. Veteran No. 50, Kec. Lamongan, Kab. Lamongan, Jawa Timur 62212'],
+  ['rizal.fahmi','Rizal Fahmi','Malang','Jl. Bunga Kumis Kucing No. 12, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142'],
+  ['mega_wulan','Mega Wulandari','Semarang','Jl. Ngesrep Timur V No. 3, Kec. Banyumanik, Kota Semarang, Jawa Tengah 50261'],
+  ['hendra.wijaya','Hendra Wijaya','Medan','Jl. Setia Budi Komp. Tasbi Blok VV No. 2, Kec. Medan Selayang, Kota Medan 20132'],
+  ['lina.marlina','Lina Marlina','Depok','Jl. Margonda Raya Gg. H. Salim No. 15, Kec. Beji, Kota Depok, Jawa Barat 16423'],
+  ['agus_setiawan','Agus Setiawan','Makassar','Jl. Boulevard Panakkukang Mas Blok F No. 11, Kec. Panakkukang, Kota Makassar 90231'],
+  ['putu.ardana','I Putu Ardana','Denpasar','Jl. Tukad Badung XVIII No. 7, Renon, Kec. Denpasar Selatan, Kota Denpasar, Bali 80226'],
+  ['yuni.kartika','Yuni Kartika','Jember','Jl. Kalimantan No. 37, Kec. Sumbersari, Kab. Jember, Jawa Timur 68121'],
+  ['fajar.nugraha','Fajar Nugraha','Palembang','Jl. Demang Lebar Daun Lr. Sepakat No. 22, Kec. Ilir Barat I, Kota Palembang 30137'],
+  ['ratna.sari','Ratna Sari','Balikpapan','Komp. Balikpapan Baru Blok AB-5 No. 3, Kec. Balikpapan Selatan, Kalimantan Timur 76114'],
 ];
-orders.forEach(o => {
-  o.subtotal = o.items.reduce((s,[sku,q]) => s + P[sku].price * q, 0);
+const KURIR = ['SPX Standard','J&T Express','SiCepat REG','JNE Reguler','AnterAja'];
+const ONGKIR = [9000, 15000, 14000, 18000, 16000];
+function makeResi(kurir, i){
+  const d = n => Array.from({length:n}, (_, j) => Math.floor(seed(i * 31 + j) * 10)).join('');
+  return { 'SPX Standard':'SPXID0' + d(10), 'J&T Express':'JX' + d(10), 'SiCepat REG':'0046' + d(8), 'JNE Reguler':'CGK1N0' + d(10), 'AnterAja':'1000' + d(10) }[kurir];
+}
+
+// [pembeli, barang, kurir, status, waktu]
+const RAW = [
+  [0,  [['KP-HTM-L',1]],                    0, 'perlu', ago(1,19,12)],
+  [1,  [['HJ-DPK',3]],                      1, 'perlu', ago(1,19,40)],
+  [2,  [['KP-PTH-L',1]],                    2, 'perlu', ago(1,20,5)],
+  [3,  [['KP-HTM-M',2]],                    0, 'perlu', ago(1,20,31)],
+  [4,  [['KF-MRH-XL',1]],                   3, 'perlu', ago(1,21,2)],
+  [5,  [['KP-HTM-L',1],['KK-PTH',1]],       1, 'perlu', ago(1,21,48)],
+  [6,  [['KP-CKL-M',1]],                    0, 'perlu', ago(1,22,15)],
+  [7,  [['HJ-HTM',2]],                      2, 'perlu', ago(0,6,20)],
+  [8,  [['CC-KHK-32',1]],                   3, 'perlu', ago(0,7,3)],
+  [9,  [['KP-HTM-XL',1]],                   4, 'perlu', ago(0,7,41)],
+  [10, [['KO-SGE-L',1]],                    0, 'perlu', ago(0,8,10)],
+  [11, [['KP-PTH-S',2]],                    1, 'perlu', ago(0,8,36)],
+  [12, [['HJ-DPK',1],['HJ-MCA',1]],         2, 'perlu', ago(0,9,2)],
+  [13, [['KP-NVY-L',1]],                    0, 'perlu', ago(0,9,25)],
+  [14, [['KF-HJU-L',1]],                    3, 'perlu', ago(0,10,14)],
+  [15, [['KP-HTM-L',3]],                    0, 'perlu', ago(0,10,58)],
+  [16, [['KO-HTM-XL',1]],                   1, 'perlu', ago(0,11,30)],
+  [17, [['HJ-MCA',2]],                      0, 'perlu', ago(0,12,7)],
+  [18, [['KP-CKL-L',1],['CC-HTM-30',1]],    4, 'perlu', ago(0,12,49)],
+  [19, [['KP-PTH-L',2]],                    2, 'perlu', ago(0,13,22)],
+  [20, [['KF-BRU-L',1],['KK-HTM',2]],       0, 'dikirim', ago(2,16,40)],
+  [21, [['KP-NVY-M',2]],                    1, 'dikirim', ago(2,19,2)],
+  [22, [['CC-KHK-32',2]],                   3, 'dikirim', ago(3,8,55)],
+  [23, [['HJ-SGE',2],['HJ-NVY',1]],         4, 'dikirim', ago(3,12,20)],
+  [24, [['KO-PTH-M',3]],                    2, 'selesai', ago(4,10,11)],
+  [25, [['KP-HTM-L',3]],                    0, 'selesai', ago(5,15,33)],
+  [26, [['HJ-DPK',4]],                      1, 'selesai', ago(5,20,4)],
+  [27, [['KF-MRH-L',1],['KK-PTH',1]],       3, 'selesai', ago(6,9,48)],
+  [28, [['KP-HTM-M',1],['KO-HTM-L',1]],     2, 'selesai', ago(6,13,15)],
+];
+const orders = RAW.map(([b, items, ki, status, t], i) => {
+  const [buyer, name, city, addr] = BUYERS[b];
+  const no = String(t.getFullYear()).slice(2) + String(t.getMonth()+1).padStart(2,'0') + String(t.getDate()).padStart(2,'0') +
+             Array.from({length:8}, (_, j) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(seed(i*13+j) * 32)]).join('');
+  const kurir = KURIR[ki];
+  const o = { no, buyer, name, city, addr, phone:'08' + (12 + i % 7) + '-****-' + String(1000 + Math.floor(seed(i+7) * 8999)),
+              items, kurir, ongkir:ONGKIR[ki], status, t, resiNext:makeResi(kurir, i + 1) };
+  if (status !== 'perlu') o.resi = o.resiNext;
+  o.subtotal = items.reduce((s,[sku,q]) => s + M[sku].price * q, 0);
   o.total = o.subtotal + o.ongkir;
+  return o;
 });
 
-/* Riwayat omzet harian 30 hari (simulasi). Hari yang ada di daftar pesanan memakai total pesanan + penjualan lain di hari itu. */
-const seed = i => { const x = Math.sin(i * 9301 + 49297) * 233280; return x - Math.floor(x); };
+/* Riwayat omzet harian 30 hari (simulasi) */
 const dayKey = d => d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
 const daily = [];
 for (let i = 29; i >= 0; i--) {
   const d = ago(i, 12);
-  const fromOrders = orders.filter(o => dayKey(o.t) === dayKey(d)).reduce((s,o) => s + o.subtotal, 0);
-  const extra = i === 0 ? 0 : Math.round((350000 + seed(i) * 900000) / 1000) * 1000; // hari ini: hanya pesanan di daftar
-  const count = orders.filter(o => dayKey(o.t) === dayKey(d)).length + (i === 0 ? 0 : 4 + Math.floor(seed(i + 3) * 9));
-  daily.push({ date: d, omzet: fromOrders + extra, count });
+  const mine = orders.filter(o => dayKey(o.t) === dayKey(d));
+  const extra = i === 0 ? 0 : Math.round((350000 + seed(i) * 900000) / 1000) * 1000;
+  daily.push({ date: d, omzet: mine.reduce((s,o) => s + o.subtotal, 0) + extra, count: mine.length + (i === 0 ? 0 : 4 + Math.floor(seed(i + 3) * 9)) });
 }
 
 /* =========================================================
    State & helper
    ========================================================= */
-// Perlu dikirim: terlama dulu (paling mendesak). Status lain: terbaru dulu.
 const RANK = { perlu:0, dikirim:1, selesai:2 };
 orders.sort((a,b) => RANK[a.status] - RANK[b.status] || (a.status === 'perlu' ? a.t - b.t : b.t - a.t));
-const S = { picked:{}, pickOpen:{}, pickSort:'sku', loggedIn:false, pin:'', pinErr:'', screen:'home', tab:'perlu', orderId:null, q:'', filter:'semua', edits:{}, saving:{}, rekap:'bulan', syncing:false, lastSync:new Date() };
+const S = { loggedIn:false, pin:'', pinErr:'', screen:'home', tab:'perlu', orderId:null, q:'', filter:'semua',
+            edits:{}, saving:{}, openProd:{ KP:true }, rekap:'bulan', syncing:false, lastSync:new Date(),
+            kertas:'thermal', urut:'warna', campur:'akhir', job:null, lastPrint:null };
 const rp = n => 'Rp ' + n.toLocaleString('id-ID');
 const rpShort = n => n >= 1e6 ? 'Rp ' + (n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1}) + ' jt' : 'Rp ' + Math.round(n/1000) + ' rb';
 const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -342,6 +495,7 @@ const tgl = d => {
 const STATUS = { perlu:'Perlu Dikirim', dikirim:'Dikirim', selesai:'Selesai' };
 const isWide = () => window.matchMedia('(min-width:900px)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qtyOf = o => o.items.reduce((s,[,q]) => s + q, 0);
 
 const ICON = {
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -350,9 +504,8 @@ const ICON = {
   chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg>',
-  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
-  pick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 12l2 2 4-4M9 18h6"/></svg>',
+  printer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
 };
@@ -362,7 +515,60 @@ let toastTimer;
 function toast(msg){
   document.getElementById('toastMsg').textContent = msg;
   const t = document.getElementById('toast'); t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* =========================================================
+   Urutan resi
+   ========================================================= */
+const cmpArr = (a,b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0; };
+function mKey(sku){ const m = M[sku], p = PROD[m.pid]; return S.urut === 'warna' ? [p.rank, m.wi, m.ui] : [p.rank, m.ui, m.wi]; }
+const mainSku = o => o.items.map(i => i[0]).sort((a,b) => cmpArr(mKey(a), mKey(b)))[0];
+const isMixed = o => new Set(o.items.map(i => i[0])).size > 1;
+const toMixedEnd = o => S.campur === 'akhir' && isMixed(o);
+function printQueue(){
+  return orders.filter(o => o.status === 'perlu')
+    .map(o => ({ o, k:[toMixedEnd(o) ? 1 : 0, ...mKey(mainSku(o)), +o.t] }))
+    .sort((a,b) => cmpArr(a.k, b.k)).map(x => x.o);
+}
+function groupName(o){
+  if (toMixedEnd(o)) return 'Pesanan isi campuran';
+  const m = M[mainSku(o)], p = PROD[m.pid];
+  return p.name + ' — ' + (S.urut === 'ukuran' && m.u ? 'Ukuran ' + m.u : m.w);
+}
+function groups(){
+  const out = [];
+  printQueue().forEach((o, i) => {
+    const g = groupName(o);
+    if (!out.length || out[out.length-1].name !== g) out.push({ name:g, mixed:toMixedEnd(o), rows:[] });
+    out[out.length-1].rows.push({ o, n:i+1 });
+  });
+  return out;
+}
+
+function barcode(txt){
+  let x = 0, r = '';
+  for (const ch of txt){
+    const c = ch.charCodeAt(0);
+    for (let j = 0; j < 4; j++){
+      const w = 1 + ((c >> j) & 1) + ((c >> (j + 3)) & 1);
+      if (j % 2 === 0) r += `<rect x="${x}" width="${w}" height="40"/>`;
+      x += w;
+    }
+    x += 1;
+  }
+  return `<svg viewBox="0 0 ${x} 40" preserveAspectRatio="none">${r}</svg>`;
+}
+function labelHtml(o, n, total){
+  const resi = o.resi || o.resiNext;
+  const items = [...o.items].sort((a,b) => cmpArr(mKey(a[0]), mKey(b[0])));
+  return `<div class="label">
+    <div class="lh"><span class="kur">${o.kurir}</span><span class="urut">${n}/${total}</span></div>
+    <div class="bc">${barcode(resi)}<div class="rn">${resi}</div></div>
+    <div class="pt"><div><small>Penerima</small><b>${esc(o.name)}</b><br>${o.phone}<br>${esc(o.city)}</div><div><small>Pengirim</small><b>Toko Elza</b><br>No. Pesanan<br>${o.no}</div></div>
+    <div class="isi"><small>Isi paket</small>${items.map(([sku,q]) => { const m = M[sku]; return `<div class="it"><span class="n">${PROD[m.pid].short}<span class="v">${vlabel(m)}</span></span><span class="q">×${q}</span></div>`; }).join('')}</div>
+    <div class="lf"><span>Contoh label · data simulasi</span><span>${o.items.length > 1 ? o.items.length + ' jenis' : 'SKU ' + o.items[0][0]}</span></div>
+  </div>`;
 }
 
 /* =========================================================
@@ -386,7 +592,9 @@ function viewLogin(){
   </div></div>`;
 }
 
-const perluCount = () => orders.filter(o => o.status === 'perlu').length;
+const perlu = () => orders.filter(o => o.status === 'perlu');
+const perluCount = () => perlu().length;
+const unprinted = () => perlu().filter(o => !o.printed).length;
 const todayOmzet = () => daily[daily.length-1].omzet;
 const monthRows = () => daily.filter(d => d.date.getMonth() === NOW.getMonth() && d.date.getFullYear() === NOW.getFullYear());
 const monthOmzet = () => monthRows().reduce((s,d) => s + d.omzet, 0);
@@ -397,23 +605,31 @@ function syncBar(){
 function refreshBtn(){ return `<button class="icon-btn ${S.syncing?'spin':''}" data-act="sync" title="Tarik data sekarang">${ICON.refresh}</button>`; }
 
 function orderCard(o){
-  const first = P[o.items[0][0]];
-  const more = o.items.length > 1 ? ` <span class="meta">+${o.items.length-1} barang lain</span>` : '';
-  const qty = o.items.reduce((s,[,q]) => s+q, 0);
+  const m = M[o.items[0][0]], p = PROD[m.pid];
+  const more = o.items.length > 1 ? ` · +${o.items.length-1} barang lain` : '';
+  const pill = o.status === 'perlu' && o.printed ? '<span class="pill printed">Resi tercetak</span>' : `<span class="pill ${o.status}">${STATUS[o.status]}</span>`;
   return `<button class="card order ${S.orderId===o.no && isWide() ? 'sel':''}" data-act="open-order" data-id="${o.no}">
-    <div class="row1"><div><div class="buyer">${esc(o.buyer)}</div><div class="meta">${tgl(o.t)} · ${o.city}</div></div><span class="pill ${o.status}">${STATUS[o.status]}</span></div>
-    <div class="items"><div class="thumb">${first.emoji}</div><div><div class="iname">${esc(first.name)}${more}</div><div class="meta">${qty} barang · ${o.kurir}</div></div></div>
+    <div class="row1"><div><div class="buyer">${esc(o.buyer)}</div><div class="meta">${tgl(o.t)} · ${o.city}</div></div>${pill}</div>
+    <div class="items"><div class="thumb">${p.emoji}</div><div><div class="iname">${esc(p.name)}</div><div class="meta"><b style="color:var(--ink-2)">${vlabel(m)} ×${o.items[0][1]}</b>${more} · ${o.kurir}</div></div></div>
     <div class="row3"><span class="meta">No. ${o.no}</span><span class="total">${rp(o.total)}</span></div>
   </button>`;
 }
 
+function printCta(){
+  const n = perluCount(), u = unprinted();
+  return `<button class="card print-cta" data-act="nav" data-v="cetak">
+    <span class="ic">${ICON.printer}</span>
+    <span><span class="t">Cetak Resi Urut</span>
+    <span class="meta" style="display:block;margin-top:2px">${u ? `${u} resi siap dicetak, urut per jenis &amp; variasi barang` : `Semua ${n} resi sudah dicetak · cetak ulang`}</span></span>
+    <span class="go">›</span></button>`;
+}
+
 function viewHome(){
-  const now = NOW;
-  const perlu = orders.filter(o => o.status === 'perlu').slice(0,3);
-  const low = products.filter(p => p.stock <= 5);
+  const top = perlu().slice(0,3);
+  const low = allModels().filter(m => m.stock <= 5).sort((a,b) => a.stock - b.stock).slice(0,5);
   const left = `
     <div class="hero">
-      <div class="lbl">Omzet hari ini · ${now.getDate()} ${BULAN[now.getMonth()]} ${now.getFullYear()}</div>
+      <div class="lbl">Omzet hari ini · ${NOW.getDate()} ${BULAN[NOW.getMonth()]} ${NOW.getFullYear()}</div>
       <div class="big">${rp(todayOmzet())}</div>
       <div class="small">${daily[daily.length-1].count} pesanan masuk hari ini</div>
     </div>
@@ -424,11 +640,11 @@ function viewHome(){
   const right = `
     <div class="pad">
       <div class="section-title"><h3>Segera dikirim</h3><button class="link" data-act="goto-perlu">Lihat semua</button></div>
-      ${pickCta()}
-      <div class="list">${perlu.map(orderCard).join('')}</div>
+      ${printCta()}
+      <div class="list">${top.map(orderCard).join('')}</div>
       <div class="section-title"><h3>Stok menipis</h3><button class="link" data-act="goto-low">Atur stok</button></div>
-      <div class="card" style="padding:4px 14px">${low.map(p => `
-        <div class="top-row"><div class="thumb" style="width:36px;height:36px;font-size:18px">${p.emoji}</div><div class="nm">${esc(p.name)}<div class="q">${p.variant}</div></div><div class="v ${p.stock===0?'out':'low'}">${p.stock===0?'Habis':'Sisa '+p.stock}</div></div>`).join('')}
+      <div class="card" style="padding:4px 14px">${low.map(m => { const p = PROD[m.pid]; return `
+        <div class="top-row"><div class="thumb" style="width:36px;height:36px;font-size:18px">${p.emoji}</div><div class="nm">${esc(p.name)}<div class="q">Variasi ${vlabel(m)}</div></div><div class="v ${m.stock===0?'out':'low'}">${m.stock===0?'Habis':'Sisa '+m.stock}</div></div>`; }).join('')}
       </div>
     </div>`;
   return `<div class="topbar"><h2>Halo, Elza 👋</h2>${refreshBtn()}</div>${syncBar()}
@@ -439,7 +655,7 @@ function viewOrders(){
   const tabs = ['perlu','dikirim','selesai'].map(s =>
     `<button class="tab ${S.tab===s?'active':''}" data-act="tab" data-v="${s}">${STATUS[s]}<span class="c">${orders.filter(o=>o.status===s).length}</span></button>`).join('');
   const list = orders.filter(o => o.status === S.tab);
-  const listHtml = `<div class="pad">${S.tab === 'perlu' && list.length ? pickCta() : ''}<div class="list">${list.length ? list.map(orderCard).join('') : '<div class="empty">Tidak ada pesanan.</div>'}</div></div>`;
+  const listHtml = `<div class="pad">${S.tab === 'perlu' && list.length ? printCta() : ''}<div class="list">${list.length ? list.map(orderCard).join('') : '<div class="empty">Tidak ada pesanan.</div>'}</div></div>`;
   const head = `<div class="topbar"><h2>Pesanan</h2>${refreshBtn()}</div>${syncBar()}<div class="tabs">${tabs}</div>`;
   if (isWide()){
     const sel = orders.find(o => o.no === S.orderId && o.status === S.tab);
@@ -448,119 +664,146 @@ function viewOrders(){
   return head + listHtml;
 }
 
-/* ---------- Siapkan Barang (fitur tambahan opsional) ---------- */
-function pickRows(){
-  const m = {};
-  orders.filter(o => o.status === 'perlu').forEach(o => o.items.forEach(([sku,q]) => {
-    if (!m[sku]) m[sku] = { sku, qty:0, from:[] };
-    m[sku].qty += q; m[sku].from.push({ no:o.no, buyer:o.buyer, q });
-  }));
-  const rows = Object.values(m);
-  rows.sort(S.pickSort === 'qty' ? (a,b) => b.qty - a.qty || a.sku.localeCompare(b.sku) : (a,b) => a.sku.localeCompare(b.sku));
-  return rows;
-}
-function pickCta(){
-  const rows = pickRows();
-  return `<button class="card pick-cta" data-act="nav" data-v="picking">
-    <span class="ic">${ICON.pick}</span>
-    <span><span class="t">Siapkan Barang</span> <span class="addon">Fitur tambahan</span>
-    <span class="meta" style="display:block;margin-top:2px">${perluCount()} pesanan digabung jadi ${rows.length} SKU · ${rows.reduce((s,r)=>s+r.qty,0)} barang</span></span>
-    <span class="go">›</span></button>`;
-}
-function viewPicking(){
-  const rows = pickRows();
-  const total = rows.reduce((s,r) => s + r.qty, 0);
-  const done = rows.filter(r => S.picked[r.sku]).length;
-  const seg = (v,l) => `<button class="${S.pickSort===v?'active':''}" data-act="pick-sort" data-v="${v}">${l}</button>`;
-  const card = r => {
-    const p = P[r.sku], kurang = r.qty - p.stock;
-    return `<div class="card pick ${S.picked[r.sku]?'done':''}">
-      <div class="row">
-        <button class="check" data-act="pick" data-sku="${r.sku}" aria-label="Tandai sudah diambil">${ICON.check}</button>
-        <div class="thumb">${p.emoji}</div>
-        <div class="info"><div class="nm">${esc(p.name)}</div><div class="sub">${p.variant} · <b>${r.sku}</b></div></div>
-        <div class="qty"><b>${r.qty}</b><span>pcs</span></div>
-      </div>
-      ${kurang > 0 ? `<div class="short">Stok di Shopee hanya ${p.stock}, kurang ${kurang} pcs</div>` : ''}
-      <button class="from-btn" data-act="pick-open" data-sku="${r.sku}">Dari ${r.from.length} pesanan ${S.pickOpen[r.sku] ? '▴' : '▾'}</button>
-      ${S.pickOpen[r.sku] ? `<div class="from">${r.from.map(f => `<button data-act="open-order" data-id="${f.no}"><span>${f.no} · ${esc(f.buyer)}</span><span>${f.q} pcs</span></button>`).join('')}</div>` : ''}
+/* ---------- Cetak Resi Urut ---------- */
+function viewCetak(){
+  const q = printQueue(), gs = groups();
+  const mixedN = perlu().filter(isMixed).length;
+  const seg = (key, v, l, sub) => `<button class="${S[key]===v?'active':''}" data-act="opt" data-k="${key}" data-v="${v}">${l}${sub ? `<small>${sub}</small>` : ''}</button>`;
+  const opts = `<div class="card box">
+      <h4>Pengaturan cetak</h4><div class="cap">Tersimpan otomatis untuk cetak berikutnya.</div>
+      <div class="opt"><div class="ol">Ukuran kertas</div><div class="seg">${seg('kertas','thermal','Thermal 10×15','1 resi / lembar')}${seg('kertas','a4','Kertas A4','4 resi / lembar')}</div></div>
+      <div class="opt"><div class="ol">Urutan dalam 1 produk</div><div class="seg">${seg('urut','warna','Warna → Ukuran','Hitam S, M, L…')}${seg('urut','ukuran','Ukuran → Warna','S Hitam, Putih…')}</div></div>
+      <div class="opt"><div class="ol">Pesanan isi campuran (${mixedN})</div><div class="seg">${seg('campur','akhir','Kumpulkan di akhir','dicetak terpisah')}${seg('campur','ikut','Ikut barang utama','masuk ke urutannya')}</div></div>
     </div>`;
-  };
-  return `<div class="topbar"><button class="back" data-act="goto-perlu">${ICON.back}Pesanan</button></div>
-    <div class="topbar" style="padding-top:0"><h2>Siapkan Barang <span class="addon">Fitur tambahan</span></h2>${refreshBtn()}</div>
-    <div class="card pick-sum">
-      <div class="nums"><div><b>${perluCount()}</b>pesanan perlu dikirim</div><div><b>${rows.length}</b>SKU</div><div><b>${total}</b>barang</div><div><b>${done}/${rows.length}</b>sudah diambil</div></div>
-      <div class="progress"><i style="width:${rows.length ? done/rows.length*100 : 0}%"></i></div>
-    </div>
-    <div class="pick-tools"><div class="seg">${seg('sku','Urut SKU')}${seg('qty','Jumlah terbanyak')}</div>
-      ${done ? '<button class="link" data-act="pick-reset">Reset centang</button>' : ''}</div>
-    <div class="pad"><div class="pick-list">${rows.map(card).join('')}</div>
-    <div class="info-note" style="margin-top:12px">Ambil semua barang sekaligus per SKU, lalu pilah per pesanan. Daftar diperbarui otomatis saat pesanan baru masuk.</div></div>`;
+  const sheets = S.kertas === 'a4' ? Math.ceil(q.length / 4) : q.length;
+  const u = unprinted();
+  const sum = `<div class="card box">
+      <div class="nums"><div><b>${q.length}</b>resi</div><div><b>${gs.length}</b>kelompok</div><div><b>${q.reduce((s,o) => s + qtyOf(o), 0)}</b>barang</div><div><b>${sheets}</b>lembar ${S.kertas === 'a4' ? 'A4' : 'label'}</div></div>
+      <button class="btn primary big" data-act="print-start">${ICON.printer}${u ? `Atur pengiriman &amp; cetak ${q.length} resi` : `Cetak ulang ${q.length} resi`}</button>
+      ${S.lastPrint ? `<div class="ok-note">✓ ${S.lastPrint}</div>` : ''}
+    </div>`;
+  const list = gs.map(g => `<div class="card grp ${g.mixed?'mixed':''}">
+      <div class="grp-h"><span class="gn">${esc(g.name)}</span><span class="gc">${g.rows.length} resi</span></div>
+      ${g.rows.map(({o, n}) => {
+        const it = [...o.items].sort((a,b) => cmpArr(mKey(a[0]), mKey(b[0])));
+        const main = it.map(([sku,q]) => { const m = M[sku]; return (g.mixed || it.length > 1 ? PROD[m.pid].short + ' ' : '') + vlabel(m) + ' ×' + q; }).join(' + ');
+        return `<button class="lrow" data-act="open-order" data-id="${o.no}"><span class="lno">${n}</span><span class="li"><div class="lv">${esc(main)}</div><div class="lm">${esc(o.buyer)} · ${o.kurir}${o.printed ? ' · tercetak' : ''}</div></span></button>`;
+      }).join('')}
+    </div>`).join('');
+  const prev = `<div class="prev-wrap"><h4>Pratinjau label</h4><div class="cap" style="font-size:12.5px;color:var(--mute)">${Math.min(4, q.length)} label pertama, sesuai urutan cetak. Di aplikasi asli, yang tercetak adalah label resmi dari Shopee, hanya urutannya yang kami susun.</div>
+      <div class="lbl-prev">${q.slice(0,4).map((o,i) => labelHtml(o, i+1, q.length)).join('')}</div></div>`;
+  const head = `<div class="topbar"><button class="back" data-act="goto-perlu">${ICON.back}Pesanan</button></div>
+    <div class="topbar" style="padding-top:0"><h2>Cetak Resi Urut</h2>${refreshBtn()}</div>
+    <div class="sync" style="padding-bottom:12px">Resi diurutkan per jenis barang (A–Z), lalu warna dan ukuran, jadi packing tinggal ikut urutan.</div>`;
+  if (!q.length) return head + '<div class="pad"><div class="card empty">Belum ada pesanan yang perlu dikirim.</div></div>';
+  return head + (isWide()
+    ? `<div class="cetak-grid"><div>${sum}${list}</div><div class="side">${opts}${prev}</div></div>`
+    : `${sum}${opts}${list}${prev}`);
+}
+
+function jobModal(){
+  if (!S.job) return '';
+  const st = S.job.step, n = S.job.n;
+  const steps = ['Atur pengiriman ke Shopee (' + n + ' pesanan)', 'Ambil label resmi dari Shopee', 'Susun urutan per jenis & variasi'];
+  const li = steps.map((t,i) => `<li class="${i < st ? 'done' : i === st ? 'run' : ''}"><i>${i < st ? ICON.check : ''}</i>${t}</li>`).join('');
+  const done = st >= steps.length;
+  return `<div class="modal-bg"><div class="modal">
+    <h3>${done ? n + ' resi siap dicetak' : 'Menyiapkan resi…'}</h3>
+    <div class="cap">${done ? 'Urutannya sudah sesuai daftar. Pilih printer pada jendela cetak berikutnya.' : 'Mohon tunggu sebentar.'}</div>
+    <ul class="steps">${li}</ul>
+    ${done ? `<div class="acts"><button class="btn secondary" data-act="job-close">Nanti</button><button class="btn primary" data-act="job-print">${ICON.printer}Cetak sekarang</button></div>` : ''}
+  </div></div>`;
 }
 
 function detailBody(o){
   const deadline = new Date(o.t); deadline.setDate(deadline.getDate() + 2);
   return `<div class="detail">
     <div class="card block">
-      <div class="status-head"><div><span class="pill ${o.status}">${STATUS[o.status]}</span><div class="no">No. Pesanan ${o.no}</div><div class="meta">Dibuat ${tgl(o.t)}</div></div></div>
+      <div class="status-head"><div><span class="pill ${o.status}">${STATUS[o.status]}</span>${o.printed && o.status==='perlu' ? ' <span class="pill printed">Resi tercetak</span>' : ''}<div class="no">No. Pesanan ${o.no}</div><div class="meta">Dibuat ${tgl(o.t)}</div></div></div>
       ${o.status==='perlu' ? `<div class="deadline">Kirim sebelum <b>${tgl(new Date(deadline.setHours(23,59)))}</b> agar tidak terlambat</div>` : ''}
     </div>
     <div class="card block">
       <h4>Pengiriman</h4>
       <div class="addr"><b>${esc(o.name)}</b> · ${o.phone}<br>${esc(o.addr)}</div>
       <div class="sum-row" style="margin-top:10px"><span>Kurir</span><span>${o.kurir}</span></div>
-      ${o.resi ? `<div class="sum-row"><span>No. Resi</span><span>${o.resi}</span></div>` : '<div class="sum-row"><span>No. Resi</span><span class="meta">Belum ada</span></div>'}
+      ${o.resi ? `<div class="sum-row"><span>No. Resi</span><span>${o.resi}</span></div>` : '<div class="sum-row"><span>No. Resi</span><span class="meta">Muncul setelah atur pengiriman</span></div>'}
     </div>
     <div class="card block">
-      <h4>Barang (${o.items.reduce((s,[,q])=>s+q,0)})</h4>
-      ${o.items.map(([sku,q]) => { const p = P[sku]; return `<div class="item-row"><div class="thumb">${p.emoji}</div><div><div class="nm">${esc(p.name)}</div><div class="vr">${p.variant} · ${q} × ${rp(p.price)}</div></div><div class="pr">${rp(p.price*q)}</div></div>`; }).join('')}
+      <h4>Barang (${qtyOf(o)})</h4>
+      ${o.items.map(([sku,q]) => { const m = M[sku], p = PROD[m.pid]; return `<div class="item-row"><div class="thumb">${p.emoji}</div><div><div class="nm">${esc(p.name)}</div><div class="vr">Variasi <b>${vlabel(m)}</b> · ${q} × ${rp(m.price)}</div></div><div class="pr">${rp(m.price*q)}</div></div>`; }).join('')}
       <div style="margin-top:8px">
         <div class="sum-row"><span>Subtotal produk</span><span>${rp(o.subtotal)}</span></div>
         <div class="sum-row"><span>Ongkos kirim</span><span>${rp(o.ongkir)}</span></div>
         <div class="sum-row grand"><span>Total pembayaran</span><span>${rp(o.total)}</span></div>
       </div>
     </div>
-    ${o.status==='perlu' ? '<div class="info-note">Atur pengiriman &amp; cetak label tetap dilakukan di Shopee Seller Centre.</div>' : ''}
+    ${o.status==='perlu' ? '<div class="info-note">Resi pesanan ini ikut dicetak urut bersama pesanan lain lewat menu <b>Cetak Resi Urut</b>.</div>' : ''}
   </div>`;
 }
 
 function viewDetail(){
   const o = orders.find(x => x.no === S.orderId);
-  return `<div class="topbar"><button class="back" data-act="back">${ICON.back}Pesanan</button></div><div class="pad">${detailBody(o)}</div>`;
+  return `<div class="topbar"><button class="back" data-act="back">${ICON.back}${S.from === 'cetak' ? 'Cetak Resi' : 'Pesanan'}</button></div><div class="pad">${detailBody(o)}</div>`;
 }
 
-function viewProducts(){
+/* ---------- Produk & stok (1 produk, banyak variasi) ---------- */
+function matchModels(p){
   const q = S.q.trim().toLowerCase();
-  let list = products.filter(p => !q || (p.name + ' ' + p.sku + ' ' + p.variant).toLowerCase().includes(q));
-  if (S.filter === 'menipis') list = list.filter(p => p.stock > 0 && p.stock <= 5);
-  if (S.filter === 'habis') list = list.filter(p => p.stock === 0);
+  const nameHit = !q || p.name.toLowerCase().includes(q);
+  let ms = p.models.filter(m => nameHit || (m.sku + ' ' + vlabel(m)).toLowerCase().includes(q));
+  if (S.filter === 'menipis') ms = ms.filter(m => m.stock > 0 && m.stock <= 5);
+  if (S.filter === 'habis') ms = ms.filter(m => m.stock === 0);
+  return ms;
+}
+function prodListHtml(){
+  const html = CATALOG.map(p => { const ms = matchModels(p); return ms.length ? prodCard(p, ms) : ''; }).join('');
+  return html || '<div class="empty">Produk tidak ditemukan.</div>';
+}
+function varRow(m, withColor){
+  const val = S.edits[m.sku] ?? m.stock, changed = val !== m.stock;
+  const warn = m.stock === 0 ? ' · <b class="out">Habis</b>' : m.stock <= 5 ? ' · <b class="low">Menipis</b>' : '';
+  return `<div class="var-row"><div><div class="vn">${withColor ? vlabel(m) : (m.u ? 'Ukuran ' + m.u : m.w)}</div><div class="vs">SKU ${m.sku} · ${rp(m.price)}${warn}</div></div>
+    <div class="stepper sm ${changed?'changed':''}"><button data-act="dec" data-sku="${m.sku}" aria-label="Kurangi">−</button><input inputmode="numeric" data-sku="${m.sku}" class="stock-in" value="${val}"><button data-act="inc" data-sku="${m.sku}" aria-label="Tambah">+</button></div></div>`;
+}
+function prodCard(p, ms){
+  const narrowed = ms.length !== p.models.length;
+  const open = S.openProd[p.id] || narrowed;
+  const total = p.models.reduce((s,m) => s + m.stock, 0);
+  const lowN = p.models.filter(m => m.stock > 0 && m.stock <= 5).length, outN = p.models.filter(m => m.stock === 0).length;
+  const prices = [...new Set(p.models.map(m => m.price))].sort((a,b) => a-b);
+  const nEdit = p.models.filter(m => S.edits[m.sku] !== undefined).length;
+  const saving = S.saving[p.id];
+  let body = '';
+  if (open){
+    if (p.ukuran.length && !narrowed){
+      body = p.warna.map(([w]) => `<div class="vg">${w}</div>` + ms.filter(m => m.w === w).map(m => varRow(m, false)).join('')).join('');
+    } else body = ms.map(m => varRow(m, true)).join('');
+    body = `<div class="vars">${body}</div>`;
+  }
+  return `<div class="card prod">
+    <button class="prod-head" data-act="prod-toggle" data-v="${p.id}">
+      <div class="thumb">${p.emoji}</div>
+      <div><div class="nm">${esc(p.name)}</div>
+        <div class="sku">${p.models.length} variasi · ${p.warna.length} warna${p.ukuran.length ? ' × ' + p.ukuran.length + ' ukuran' : ''}</div>
+        <div class="tags"><span class="tag">Stok total ${total}</span><span class="tag">${prices.length > 1 ? rp(prices[0]) + '–' + rp(prices[prices.length-1]).slice(3) : rp(prices[0])}</span>${lowN ? `<span class="tag low">${lowN} menipis</span>` : ''}${outN ? `<span class="tag out">${outN} habis</span>` : ''}</div>
+      </div>
+      <span class="chev ${open?'open':''}">▾</span>
+    </button>
+    ${body}
+    ${nEdit || saving ? `<div class="save-row">
+      <button class="btn secondary" data-act="cancel-prod" data-v="${p.id}" ${saving?'disabled':''}>Batal</button>
+      <button class="btn primary" data-act="save-prod" data-v="${p.id}" ${saving?'disabled':''}>${saving ? '<span class="sp"></span>Menyimpan…' : `Simpan ${nEdit} perubahan ke Shopee`}</button>
+    </div>` : ''}
+  </div>`;
+}
+function viewProducts(){
+  const n = allModels().length;
   const chip = (v,l) => `<button class="chip ${S.filter===v?'active':''}" data-act="filter" data-v="${v}">${l}</button>`;
   return `<div class="topbar"><h2>Produk &amp; Stok</h2>${refreshBtn()}</div>
-    <div class="search">${ICON.search}<input id="q" type="search" placeholder="Cari nama produk atau SKU…" value="${esc(S.q)}" autocomplete="off"></div>
-    <div class="chips">${chip('semua','Semua ('+products.length+')')}${chip('menipis','Stok menipis')}${chip('habis','Habis')}</div>
-    <div class="pad"><div class="prod-grid" id="prodGrid">${list.length ? list.map(prodCard).join('') : '<div class="empty">Produk tidak ditemukan.</div>'}</div></div>`;
-}
-
-function prodCard(p){
-  const val = S.edits[p.sku] ?? p.stock;
-  const changed = val !== p.stock;
-  const saving = S.saving[p.sku];
-  const warn = p.stock === 0 ? '<span class="warnings out">Stok habis</span>' : p.stock <= 5 ? '<span class="warnings low">Stok menipis</span>' : '';
-  return `<div class="card prod" data-sku="${p.sku}">
-    <div class="top"><div class="thumb">${p.emoji}</div><div><div class="nm">${esc(p.name)}</div><div class="sku">${p.variant} · SKU ${p.sku}</div><div class="price">${rp(p.price)}</div></div></div>
-    <div class="stock-row">
-      <div class="stock-lbl">Stok di Shopee: <b>${p.stock}</b>${warn}</div>
-      <div class="stepper ${changed?'changed':''}">
-        <button data-act="dec" data-sku="${p.sku}" aria-label="Kurangi">−</button>
-        <input inputmode="numeric" data-sku="${p.sku}" class="stock-in" value="${val}">
-        <button data-act="inc" data-sku="${p.sku}" aria-label="Tambah">+</button>
-      </div>
-    </div>
-    ${changed || saving ? `<div class="save-row">
-      <button class="btn secondary" data-act="cancel" data-sku="${p.sku}" ${saving?'disabled':''}>Batal</button>
-      <button class="btn primary" data-act="save" data-sku="${p.sku}" ${saving?'disabled':''}>${saving ? '<span class="sp"></span>Menyimpan…' : 'Simpan ke Shopee'}</button>
-    </div><div class="was">Stok berubah dari ${p.stock} → ${val}</div>` : ''}
-  </div>`;
+    <div class="sync" style="padding-bottom:12px">${CATALOG.length} produk · ${n} variasi, sama seperti etalase di Shopee</div>
+    <div class="search">${ICON.search}<input id="q" type="search" placeholder="Cari produk, warna, ukuran, atau SKU…" value="${esc(S.q)}" autocomplete="off"></div>
+    <div class="chips">${chip('semua','Semua')}${chip('menipis','Stok menipis')}${chip('habis','Habis')}</div>
+    <div class="pad"><div class="prod-grid" id="prodGrid">${prodListHtml()}</div></div>`;
 }
 
 function viewRekap(){
@@ -576,7 +819,10 @@ function viewRekap(){
     return `<div class="bar-col ${today?'today':''}"><div class="tip">${HARI[d.date.getDay()]}, ${d.date.getDate()} ${BULAN[d.date.getMonth()].slice(0,3)} · ${rp(d.omzet)} · ${d.count} pesanan</div>${today || d.omzet === max ? `<div class="bar-val">${rpShort(d.omzet)}</div>` : ''}<div class="bar" style="height:${h}%"></div></div>`;
   }).join('');
   const xs = last7.map((d,i) => `<span>${i===last7.length-1 ? 'Hari ini' : HARI[d.date.getDay()] + ' ' + d.date.getDate()}</span>`).join('');
-  const top = [...products].sort((a,b) => b.sold*b.price - a.sold*a.price).slice(0,5);
+  const top = CATALOG.map(p => {
+    const best = [...p.models].sort((a,b) => b.sold - a.sold)[0];
+    return { p, sold:p.models.reduce((s,m) => s + m.sold, 0), val:p.models.reduce((s,m) => s + m.sold * m.price, 0), best };
+  }).sort((a,b) => b.val - a.val).slice(0,5);
   const seg = (v,l) => `<button class="${S.rekap===v?'active':''}" data-act="rekap" data-v="${v}">${l}</button>`;
   return `<div class="topbar"><h2>Rekap</h2>${refreshBtn()}</div>${syncBar()}
     <div class="seg">${seg('hari','Hari ini')}${seg('7','7 hari')}${seg('bulan','Bulan ini')}</div>
@@ -593,14 +839,15 @@ function viewRekap(){
       </div>
       <div class="card chart-card">
         <h4>Produk terlaris bulan ini</h4>
-        <div class="cap">Berdasarkan nilai penjualan</div>
-        <div style="margin-top:8px">${top.map((p,i) => `<div class="top-row"><span class="rank">${i+1}</span><div class="nm">${esc(p.name)}<div class="q">${p.sold} terjual</div></div><div class="v">${rpShort(p.sold*p.price)}</div></div>`).join('')}</div>
+        <div class="cap">Berdasarkan nilai penjualan, beserta variasi paling laku</div>
+        <div style="margin-top:8px">${top.map((t,i) => `<div class="top-row"><span class="rank">${i+1}</span><div class="nm">${esc(t.p.name)}<div class="q">${t.sold} terjual · terlaris: ${vlabel(t.best)}</div></div><div class="v">${rpShort(t.val)}</div></div>`).join('')}</div>
       </div>
     </div>`;
 }
 
 function navHtml(){
-  const b = (id, icon, label, badge='') => `<button class="nav-btn ${S.screen===id || (id==='orders' && (S.screen==='detail' || S.screen==='picking')) ? 'active':''}" data-act="nav" data-v="${id}">${ICON[icon]}<span>${label}</span>${badge}</button>`;
+  const active = id => S.screen === id || (id === 'orders' && (S.screen === 'detail' || S.screen === 'cetak'));
+  const b = (id, icon, label, badge='') => `<button class="nav-btn ${active(id) ? 'active':''}" data-act="nav" data-v="${id}">${ICON[icon]}<span>${label}</span>${badge}</button>`;
   return `<nav class="nav">
     <div class="brand"><div class="logo">${ICON.bag}</div><div>Kelola Toko<small>Toko Elza</small></div></div>
     ${b('home','home','Beranda')}
@@ -612,9 +859,9 @@ function navHtml(){
 
 function render(){
   if (!S.loggedIn){ app.innerHTML = viewLogin(); return; }
-  if (S.screen === 'detail' && isWide()) S.screen = 'orders';
-  const view = { home:viewHome, orders:viewOrders, detail:viewDetail, picking:viewPicking, products:viewProducts, rekap:viewRekap }[S.screen]();
-  app.innerHTML = `<div class="shell">${navHtml()}<main class="main">${view}</main></div>`;
+  if (S.screen === 'detail' && isWide() && S.from !== 'cetak') S.screen = 'orders';
+  const view = { home:viewHome, orders:viewOrders, detail:viewDetail, cetak:viewCetak, products:viewProducts, rekap:viewRekap }[S.screen]();
+  app.innerHTML = `<div class="shell">${navHtml()}<main class="main">${view}</main></div>${jobModal()}`;
 }
 
 /* =========================================================
@@ -636,8 +883,37 @@ function go(screen){ S.screen = screen; render(); window.scrollTo(0,0); }
 function setStock(sku, v){
   v = Math.max(0, Math.min(99999, parseInt(v,10) || 0));
   S.edits[sku] = v;
-  if (v === P[sku].stock) delete S.edits[sku];
+  if (v === M[sku].stock) delete S.edits[sku];
   render();
+}
+
+function startPrintJob(){
+  const q = printQueue();
+  S.job = { step:0, n:q.length }; render();
+  const wait = [900, 1100, 700];
+  const tick = () => {
+    S.job.step++;
+    if (S.job.step === 3) q.forEach(o => { o.resi = o.resi || o.resiNext; o.printed = true; });
+    render();
+    if (S.job.step < 3) setTimeout(tick, wait[S.job.step]);
+  };
+  setTimeout(tick, wait[0]);
+}
+function doPrint(){
+  const q = printQueue(), pa = document.getElementById('printArea');
+  const labels = q.map((o,i) => labelHtml(o, i+1, q.length));
+  if (S.kertas === 'a4'){
+    document.getElementById('pageStyle').textContent = '@page{size:A4;margin:6mm}';
+    const sheets = [];
+    for (let i = 0; i < labels.length; i += 4) sheets.push(`<div class="sheet">${labels.slice(i, i+4).join('')}</div>`);
+    pa.className = 'pa-a4'; pa.innerHTML = sheets.join('');
+  } else {
+    document.getElementById('pageStyle').textContent = '@page{size:100mm 150mm;margin:0}';
+    pa.className = 'pa-thermal'; pa.innerHTML = labels.join('');
+  }
+  S.lastPrint = `${q.length} resi dicetak ${jam(new Date())} · ${S.kertas === 'a4' ? 'kertas A4' : 'thermal 10×15'}`;
+  S.job = null; render();
+  setTimeout(() => window.print(), 50);
 }
 
 app.addEventListener('click', e => {
@@ -646,30 +922,33 @@ app.addEventListener('click', e => {
   switch(act){
     case 'pin': pressPin(v); break;
     case 'pin-del': S.pin = S.pin.slice(0,-1); render(); break;
-    case 'nav': go(v); break;
-    case 'goto-perlu': S.tab = 'perlu'; go('orders'); break;
+    case 'nav': S.from = null; go(v); break;
+    case 'goto-perlu': S.tab = 'perlu'; S.from = null; go('orders'); break;
     case 'goto-low': S.filter = 'menipis'; S.q = ''; go('products'); break;
     case 'tab': S.tab = v; S.orderId = null; render(); break;
     case 'open-order': {
       S.orderId = id; S.tab = orders.find(o => o.no === id).status;
-      if (isWide()) { if (S.screen === 'orders') render(); else go('orders'); } else go('detail');
+      S.from = S.screen === 'cetak' ? 'cetak' : null;
+      if (isWide() && !S.from) { if (S.screen === 'orders') render(); else go('orders'); } else go('detail');
       break;
     }
-    case 'pick': S.picked[sku] = !S.picked[sku]; render(); break;
-    case 'pick-open': S.pickOpen[sku] = !S.pickOpen[sku]; render(); break;
-    case 'pick-sort': S.pickSort = v; render(); break;
-    case 'pick-reset': S.picked = {}; render(); break;
-    case 'back': go('orders'); break;
+    case 'back': if (S.from === 'cetak') { S.from = null; go('cetak'); } else go('orders'); break;
+    case 'opt': S[el.dataset.k] = v; render(); break;
+    case 'print-start': startPrintJob(); break;
+    case 'job-close': S.job = null; S.lastPrint = 'Resi siap, belum dicetak. Tekan tombol di atas untuk mencetak.'; render(); break;
+    case 'job-print': doPrint(); break;
     case 'filter': S.filter = v; render(); break;
     case 'rekap': S.rekap = v; render(); break;
-    case 'inc': setStock(sku, (S.edits[sku] ?? P[sku].stock) + 1); break;
-    case 'dec': setStock(sku, (S.edits[sku] ?? P[sku].stock) - 1); break;
-    case 'cancel': delete S.edits[sku]; render(); break;
-    case 'save': {
-      S.saving[sku] = true; render();
+    case 'prod-toggle': S.openProd[v] = !S.openProd[v]; render(); break;
+    case 'inc': setStock(sku, (S.edits[sku] ?? M[sku].stock) + 1); break;
+    case 'dec': setStock(sku, (S.edits[sku] ?? M[sku].stock) - 1); break;
+    case 'cancel-prod': PROD[v].models.forEach(m => delete S.edits[m.sku]); render(); break;
+    case 'save-prod': {
+      S.saving[v] = true; render();
       setTimeout(() => {
-        const p = P[sku]; p.stock = S.edits[sku]; delete S.edits[sku]; delete S.saving[sku];
-        render(); toast(`Stok "${p.name}" berhasil diperbarui ke ${p.stock} di Shopee`);
+        const p = PROD[v]; let n = 0;
+        p.models.forEach(m => { if (S.edits[m.sku] !== undefined){ m.stock = S.edits[m.sku]; delete S.edits[m.sku]; n++; } });
+        delete S.saving[v]; render(); toast(`Stok ${n} variasi "${p.short}" berhasil diperbarui di Shopee`);
       }, 1100);
       break;
     }
@@ -680,13 +959,7 @@ app.addEventListener('click', e => {
 app.addEventListener('input', e => {
   if (e.target.id === 'q'){
     S.q = e.target.value;
-    const grid = document.getElementById('prodGrid');
-    // render ulang daftar saja agar fokus input tidak hilang
-    const q = S.q.trim().toLowerCase();
-    let list = products.filter(p => !q || (p.name + ' ' + p.sku + ' ' + p.variant).toLowerCase().includes(q));
-    if (S.filter === 'menipis') list = list.filter(p => p.stock > 0 && p.stock <= 5);
-    if (S.filter === 'habis') list = list.filter(p => p.stock === 0);
-    grid.innerHTML = list.length ? list.map(prodCard).join('') : '<div class="empty">Produk tidak ditemukan.</div>';
+    document.getElementById('prodGrid').innerHTML = prodListHtml(); // render daftar saja agar fokus input tidak hilang
   }
 });
 app.addEventListener('change', e => {
@@ -698,7 +971,7 @@ function doSync(manual){
   S.syncing = true; render();
   setTimeout(() => { S.syncing = false; S.lastSync = new Date(); render(); if (manual) toast('Data pesanan & stok sudah terbaru'); }, 1200);
 }
-setInterval(() => doSync(false), 5 * 60 * 1000); // simulasi tarik otomatis berkala
+setInterval(() => doSync(false), 5 * 60 * 1000);
 
 window.addEventListener('keydown', e => {
   if (S.loggedIn) return;
